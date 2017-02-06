@@ -16,7 +16,7 @@ Each file is contained with different types of `record`s.
 
 ## `gcno` records
 
-### `TAG_FUNCTION[0x01000000]`
+##### `TAG_FUNCTION[0x01000000]`
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
@@ -29,7 +29,7 @@ Each file is contained with different types of `record`s.
 | ? | ^ | Source Path | |
 | ? | 4 | Line # | |
 
-### `TAG_LINES[0x01450000]`
+##### `TAG_LINES[0x01450000]`
 
 Some exceptions, see [gcov header](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h)
 
