@@ -87,6 +87,6 @@ This is a text file.
 | FNF | # Fn Found | integer | Print number of `TAG_FUNCTION` encountered in `gcda`
 | FNH | # Fn Executed | integer | ?
 | DA | Executions for some Line | line #, execution count |  ?
-| LF | # Lines Found | integer | ?
+| LF | # Lines Found | integer | Count lines from `gcno` lines records
 | LH | # Lines Executed | integer | ?
 | `end_of_record` | End of Record | Signifies end of data for source file | Use the constant "`end_of_record`"
