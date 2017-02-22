@@ -10,9 +10,9 @@ These are binary files.
 | 0 | 4 | Magic String ("gcda" or "gcno") ||
 | 4 | 4 | Version ||
 | 8 | 4 | Stamp (used for "merging") |x|
-| 12 | * | Contains `record`s ||
+| 12 | * | Contains `records` ||
 
-Each file is contained with different types of `record`s.
+Each file is contained with different types of `records`.
 
 ## `gcno` records
 
@@ -20,9 +20,9 @@ Each file is contained with different types of `record`s.
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
-| 0 | 4 | Identifier | x |
-| 4 | 4 | Line # Checksum | x |
-| 8 | 4 | Config Checksum | x |
+| 0 | 4 | Identifier | |
+| 4 | 4 | Line # Checksum | |
+| 8 | 4 | Config Checksum | |
 | 12 | 4 | Fn Name Length | |
 | 16 | ^ | Fn Name | |
 | ? | 4 | Source Path Length | |
@@ -44,8 +44,34 @@ Where each line is:
 | ------ | ------ | ------ | ------ |
 | 0 | 4 | Line # ||
 | ------ | ------ | If `Line # == 0`, then changing file: | ------ |
-| 4 | 4 | Next filename's size | |
+| 4 | 4 | Next filename's length | |
 | 8 | ^ | Next filename | |
+
+## `gcda` records
+
+##### `TAG_PROGRAM_SUMMARY[0xa3000000]`
+
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | 4 | Number of counters | ? |
+| 4 | 4 | Number of program runs | ? |
+| 8 | 8 | Sum of all counters accumulated | ? |
+| 16 | 8 | Maximum value in single run | ? |
+| 24 | 8 | Sum of all runs' maximums | ? |
+| 32 | ? | Histogram of counter values | ? |
+
+##### `TAG_FUNCTION[0x01000000]`
+[Note: if this record isn't 3 bytes, it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
+Curiously, the record is commonly _not_ 3 bytes.
+
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | 4 | Identifier | |
+| 4 | 4 | Line # Checksum | |
+| 8 | 4 | Config Checksum | |
+
+##### `TAG_COUNTER_BASE[0x01a10000]`
+Curiously unused when `gcov` reads `gcda` files. When in the main parse loop, the closest is a [`GCOV_TAG_FOR_COUNTER` check](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1658), (which is [based off of `TAG_COUNTER_BASE`](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h#L281-L282))
 
 # `lcov` "info" file (Output of `lcov-rs`)
 
