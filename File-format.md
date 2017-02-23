@@ -47,6 +47,9 @@ Where each line is:
 | 4 | 4 | Next filename's length | |
 | 8 | ^ | Next filename | |
 
+##### `TAG_END_FILE[0x00000000]`
+[If this record is encountered, then the rest of the file can be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h#L226)
+
 ## `gcda` records
 
 ##### `TAG_PROGRAM_SUMMARY[0xa3000000]`
@@ -72,6 +75,9 @@ Curiously, the record is commonly _not_ 3 bytes.
 
 ##### `TAG_COUNTER_BASE[0x01a10000]`
 Curiously unused when `gcov` reads `gcda` files. When in the main parse loop, the closest is a [`GCOV_TAG_FOR_COUNTER` check](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1658), (which is [based off of `TAG_COUNTER_BASE`](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h#L281-L282))
+
+##### `TAG_END_FILE[0x00000000]`
+[If this record is encountered, then the rest of the file can be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h#L226)
 
 # `lcov` "info" file (Output of `lcov-rs`)
 
