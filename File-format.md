@@ -65,7 +65,6 @@ Where each line is:
 
 ##### `TAG_FUNCTION[0x01000000]`
 [Note: if this record isn't 3 bytes, it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
-Curiously, the record is commonly _not_ 3 bytes.
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
