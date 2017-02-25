@@ -29,14 +29,37 @@ Each file is contained with different types of `records`.
 | ? | ^ | Source Path | |
 | ? | 4 | Line # | |
 
+##### `TAG_BLOCKS[0x01430000]`
+Each `block` has "flags", which aren't used. However, the number of `blocks` _is_ important, and can be inferred
+from the record size.
+
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | * | One 32bit "flag" value per block | x |
+
+##### `TAG_ARCS[0x01430000]`
+Represents a "jump" (or an "arc", eyyy) from one `block` to another.
+
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | 4 | Source block # | |
+| 4 | * | Contains multiple `arcs` | |
+
+Where each arc is:
+
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | 4 | Destination block | |
+| 4 | 4 | Flag | x |
+
 ##### `TAG_LINES[0x01450000]`
 
 Some exceptions, see [gcov header](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h)
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
-| 0 | 4 | Block # | x |
-| 4 | * | Contains multiple `line`s | |
+| 0 | 4 | Block # | |
+| 4 | * | Contains multiple `lines` | |
 
 Where each line is:
 
