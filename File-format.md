@@ -62,7 +62,14 @@ Where each line is:
 | 12 | 8 | Sum of all counters accumulated | ? |
 | 20 | 8 | Maximum value in single run | ? |
 | 28 | 8 | Sum of all runs' maximums | ? |
-| 36 | ? | Histogram of counter values | ? |
+| 36 | * | Contains histogram of `buckets` | ? |
+
+Where each `bucket` is:
+| Offset | Size (bytes) | Purpose | Ignored? |
+| ------ | ------ | ------ | ------ |
+| 0 | 4 | Number of counters whose profile count is within bucket  | |
+| 4 | 8 | Minimum profile count included in bucket | |
+| 12 | 8 | Cumulative value of profile counts in bucket | |
 
 ##### `TAG_FUNCTION[0x01000000]`
 [Note: if this record isn't 3 bytes, it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
