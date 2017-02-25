@@ -56,12 +56,13 @@ Where each line is:
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
-| 0 | 4 | Number of counters | ? |
-| 4 | 4 | Number of program runs | ? |
-| 8 | 8 | Sum of all counters accumulated | ? |
-| 16 | 8 | Maximum value in single run | ? |
-| 24 | 8 | Sum of all runs' maximums | ? |
-| 32 | ? | Histogram of counter values | ? |
+| 0 | 4 | Checksum | ? | x |
+| 4 | 4 | Number of counters | ? |
+| 8 | 4 | Number of program runs | ? |
+| 12 | 8 | Sum of all counters accumulated | ? |
+| 20 | 8 | Maximum value in single run | ? |
+| 28 | 8 | Sum of all runs' maximums | ? |
+| 36 | ? | Histogram of counter values | ? |
 
 ##### `TAG_FUNCTION[0x01000000]`
 [Note: if this record isn't 3 bytes, it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
