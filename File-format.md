@@ -127,9 +127,9 @@ This is a text file.
 
 | Prefix  | Purpose | Data Format | Strategy |
 | ------------- | ------------- | ------------- | ------------- |
-| TN | Test Name | String name of test | Leave blank, like `lcov` is doing in local tests
-| SF | Source File | Absolute path to source file | Get function identifiers from `gcda`, use it to reference function definition in `gcno` file. Print the function's source file
-| FN | Function | line # of fn start, fn name | Get function from `gcno` file where `src_path` is the current `SF` __and first `lines` record refers to current `SF`__ (!)
+| TN | Test Name | String name of test | Leave blank, like `lcov` is doing in local tests (!)
+| SF | Source File | Absolute path to source file | Use absolute source file path from `gcno` file (!).
+| FN | Function | line # of fn start, fn name | Function from `gcno` file where `src_path` is the current `SF` __and first `lines` record refers to current `SF`__ (!)
 | FNDA | Fn Data | Execution count of fn, fn name | ?
 | FNF | # Fn Found | integer | Print number of `TAG_FUNCTION` encountered in `gcda`
 | FNH | # Fn Executed | integer | ?
