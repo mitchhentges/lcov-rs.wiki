@@ -130,7 +130,7 @@ This is a text file.
 | ------------- | ------------- | ------------- | ------------- |
 | TN | Test Name | String name of test | Leave blank, like `lcov` is doing in local tests (!)
 | SF | Source File | Absolute path to source file | Use absolute source file path from `gcno` file (!).
-| FN | Function | line # of fn start, fn name | Function from `gcno` file where `src_path` is the current `SF` __and first `lines` record refers to current `SF`__ (!)
+| FN | Function | line # of fn start, fn name | Function from `gcno` file where `src_path` is the current `SF` (unless it's in the "basefile"
 | FNDA | Fn Data | Execution count of fn, fn name | ?
 | FNF | # Fn Found | integer | Print number of `TAG_FUNCTION` encountered in `gcda`
 | FNH | # Fn Executed | integer | ?
@@ -139,4 +139,5 @@ This is a text file.
 | LH | # Lines Executed | integer | ?
 | `end_of_record` | End of Record | Signifies end of data for source file | Use the constant "`end_of_record`" (!)
 
-* It is possible to have an output record where some functions are printed in the `FNDA` section, but not in the `FN` section. This occurs when a function's `src_path` is `SF`, but its first line record refers to a different source file. For example, the [TimeStamp.cpp constructor](https://dxr.mozilla.org/mozilla-central/source/mozglue/misc/TimeStamp.cpp?q=TimeStamp.cpp&redirect_type=direct#35-39) is [in `FNDA`, but not `FN`](https://hastebin.com/minohufira.makefile)
+
+* It is possible to have an output record where some functions are printed in the `FNDA` section, but not in the `FN` section. This occurs when a function's `src_path` is `SF`, but part of the function is in the "basefile" (the file that contributes to the most functions)  For example, the [TimeStamp.cpp constructor](https://dxr.mozilla.org/mozilla-central/source/mozglue/misc/TimeStamp.cpp?q=TimeStamp.cpp&redirect_type=direct#35-39) is [in `FNDA`, but not `FN`](https://hastebin.com/minohufira.makefile), because `Timestamp.h` was discovered to be the "basefile".
