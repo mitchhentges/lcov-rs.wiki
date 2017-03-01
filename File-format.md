@@ -95,7 +95,7 @@ Where each `bucket` is:
 | 12 | 8 | Cumulative value of profile counts in bucket | |
 
 ##### `TAG_FUNCTION[0x01000000]`
-[Note: if this record isn't 3 bytes, it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
+[Note: if this record isn't 12 bytes (3 fields), it should be ignored.](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov.c#L1622)
 
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
