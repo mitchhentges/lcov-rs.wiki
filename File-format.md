@@ -110,6 +110,7 @@ Where each `bucket` is:
 * Tag for the "run" #3: `0x01a50000`
 * Tag for the "run" #4: `0x01a70000`
 * And so on
+
 So, each run's `COUNTER` data is separately identifiable, and [separated by 2^17](https://github.com/gcc-mirror/gcc/blob/master/gcc/gcov-io.h#L281-L282)
 
 
