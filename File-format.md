@@ -88,6 +88,7 @@ Where each line is:
 | 36 | * | Contains histogram of `buckets` | ? |
 
 Where each `bucket` is:
+
 | Offset | Size (bytes) | Purpose | Ignored? |
 | ------ | ------ | ------ | ------ |
 | 0 | 4 | Number of counters whose profile count is within bucket  | |
