@@ -29,7 +29,7 @@ Each file is contained with different types of `records`.
 | ? | ^ | Source Path | |
 | ? | 4 | Line # | |
 
-##### `TAG_BLOCKS[0x01430000]`
+##### `TAG_BLOCKS[0x01410000]`
 Each `block` has "flags", which aren't used. However, the number of `blocks` _is_ important, and can be inferred
 from the record size.
 
